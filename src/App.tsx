@@ -23,9 +23,10 @@ import { FeaturesView } from "./components/FeaturesView";
 import { SingleStoryView } from "./components/SingleStoryView";
 import { AboutView } from "./components/AboutView";
 import { PrivacyView } from "./components/PrivacyView";
+import { NotFoundView } from "./components/NotFoundView";
 
 import { PHOTO_COLLECTION, PhotoAttribution } from "./data/photoAttributions";
-import { ArrowRight, BookOpen, Trophy, ExternalLink, AlertCircle } from "lucide-react";
+import { ArrowRight, BookOpen, Trophy, ExternalLink } from "lucide-react";
 
 function AppContent() {
   const { currentPath } = useRouter();
@@ -317,21 +318,10 @@ function AppContent() {
           ROUTES.PRIVACY,
         ].includes(currentPath as any) &&
           !currentPath.startsWith("/stories/") && (
-            <div className="pt-36 pb-24 px-4 max-w-xl mx-auto text-center">
-              <AlertCircle className="w-12 h-12 text-[#C6A15B] mx-auto mb-4" />
-              <h1 className="font-serif text-3xl font-bold text-[#F5F5F5] mb-2">
-                Page Not Found
-              </h1>
-              <p className="text-sm text-[#A5A5AA] mb-8">
-                The requested URL <code className="text-[#74ACDF]">{currentPath}</code> does not correspond to an editorial section.
-              </p>
-              <Link
-                href={ROUTES.HOME}
-                className="px-6 py-3 bg-[#74ACDF] hover:bg-[#4B91D2] text-[#0B0B0D] font-semibold text-xs tracking-wider uppercase rounded-md transition-colors"
-              >
-                Return to The Final Whistle Homepage
-              </Link>
-            </div>
+            <NotFoundView
+              currentPath={currentPath}
+              onOpenSearch={() => setIsSearchOpen(true)}
+            />
           )}
       </main>
 

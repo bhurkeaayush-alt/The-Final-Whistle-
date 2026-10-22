@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { normalizePath, ROUTE_METADATA, ROUTES } from "../utils/routes";
+import { normalizePath, getCanonicalUrl, ROUTE_METADATA, ROUTES } from "../utils/routes";
+import { RELATED_STORIES } from "../data/articleData";
 
 interface RouterContextType {
   currentPath: string;
@@ -25,20 +26,44 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     return "";
   });
 
-  // Updates Document Title & Canonical Link
+  // Updates Document Title, Meta Tags & Self-Referencing Canonical Tag
   const updateSEO = useCallback((path: string) => {
     if (typeof document === "undefined") return;
 
+    const normalized = normalizePath(path);
+
     // Check exact route or stories prefix
-    let meta = ROUTE_METADATA[path];
-    if (!meta && path.startsWith("/stories/")) {
-      const slug = path.replace("/stories/", "");
+    let meta = ROUTE_METADATA[normalized];
+    if (!meta && normalized.startsWith("/stories/")) {
+      const slug = normalized.replace("/stories/", "");
+      const foundStory = RELATED_STORIES.find((s) => s.id === slug);
+      if (foundStory) {
+        meta = {
+          path: normalized,
+          title: `${foundStory.title} | The Final Whistle`,
+          description: foundStory.summary,
+          keywords: `messi, ${foundStory.category.toLowerCase()}, international football, argentina, world cup`,
+          label: foundStory.title
+        };
+      } else {
+        meta = {
+          path: normalized,
+          title: `${slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")} | The Final Whistle`,
+          description: "In-depth editorial story analysis from The Final Whistle.",
+          keywords: "messi stories, football editorial, the final whistle",
+          label: "Story"
+        };
+      }
+    }
+
+    const is404 = !meta;
+    if (!meta) {
       meta = {
-        path,
-        title: `${slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")} | The Final Whistle`,
-        description: "In-depth editorial story analysis from The Final Whistle.",
-        keywords: "messi stories, football editorial, the final whistle",
-        label: "Story"
+        path: normalized,
+        title: "Page Not Found | The Final Whistle",
+        description: "The requested page was not found. Browse main sections: Home, Features, Cover Story, and Messi's Legacy.",
+        keywords: "404, not found, the final whistle, lionel messi",
+        label: "404 Not Found"
       };
     }
 
@@ -66,9 +91,52 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       setMetaAttr('meta[name="twitter:title"]', "content", meta.title, "meta", { name: "twitter:title" });
       setMetaAttr('meta[name="twitter:description"]', "content", meta.description, "meta", { name: "twitter:description" });
 
-      const fullUrl = `${window.location.origin}${meta.path}`;
-      setMetaAttr('meta[property="og:url"]', "content", fullUrl, "meta", { property: "og:url" });
-      setMetaAttr('link[rel="canonical"]', "href", fullUrl, "link", { rel: "canonical" });
+      // Calculate absolute self-referencing canonical URL
+      const canonicalUrl = getCanonicalUrl(meta.path);
+
+      // Ensure exactly ONE canonical tag exists in <head> pointing to the current page
+      const canonicalLinks = document.querySelectorAll('link[rel="canonical"]');
+      if (canonicalLinks.length > 0) {
+        canonicalLinks[0].setAttribute("href", canonicalUrl);
+        // Remove duplicate canonical links if any exist
+        for (let i = 1; i < canonicalLinks.length; i++) {
+          canonicalLinks[i].parentNode?.removeChild(canonicalLinks[i]);
+        }
+      } else {
+        const linkEl = document.createElement("link");
+        linkEl.setAttribute("rel", "canonical");
+        linkEl.setAttribute("href", canonicalUrl);
+        document.head.appendChild(linkEl);
+      }
+
+      // Synchronize OpenGraph and Twitter canonical URLs
+      setMetaAttr('meta[property="og:url"]', "content", canonicalUrl, "meta", { property: "og:url" });
+      setMetaAttr('meta[name="twitter:url"]', "content", canonicalUrl, "meta", { name: "twitter:url" });
+
+      // Robots directive
+      if (is404) {
+        setMetaAttr('meta[name="robots"]', "content", "noindex, follow", "meta", { name: "robots" });
+      } else {
+        setMetaAttr('meta[name="robots"]', "content", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", "meta", { name: "robots" });
+      }
+
+      // Keep JSON-LD mainEntityOfPage synced with the self-referencing canonical URL
+      const jsonLdScript = document.querySelector('script[type="application/ld+json"]');
+      if (jsonLdScript) {
+        try {
+          const parsed = JSON.parse(jsonLdScript.textContent || "{}");
+          if (parsed && typeof parsed === "object") {
+            parsed.mainEntityOfPage = {
+              "@type": "WebPage",
+              "@id": canonicalUrl
+            };
+            parsed.url = canonicalUrl;
+            jsonLdScript.textContent = JSON.stringify(parsed, null, 2);
+          }
+        } catch (_) {
+          // ignore parsing error
+        }
+      }
     }
   }, []);
 

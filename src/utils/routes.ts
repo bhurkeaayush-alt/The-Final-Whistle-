@@ -99,11 +99,19 @@ export const ROUTE_METADATA: Record<string, RouteMeta> = {
  */
 export function normalizePath(pathname: string): string {
   let cleaned = pathname.trim().toLowerCase();
+  // Strip query params and hashes if present
+  if (cleaned.includes("?")) {
+    cleaned = cleaned.split("?")[0];
+  }
+  if (cleaned.includes("#")) {
+    cleaned = cleaned.split("#")[0];
+  }
+
   if (cleaned.length > 1 && cleaned.endsWith("/")) {
     cleaned = cleaned.slice(0, -1);
   }
 
-  // Aliases for user friendliness
+  // Aliases for user friendliness to canonical destinations
   if (cleaned === "/legacy") return ROUTES.LEGACY;
   if (cleaned === "/read-the-story" || cleaned === "/main-story") return ROUTES.STORY;
   if (cleaned === "/latest-stories" || cleaned === "/related-stories") return ROUTES.STORIES;
@@ -111,3 +119,34 @@ export function normalizePath(pathname: string): string {
 
   return cleaned || "/";
 }
+
+/**
+ * Returns the exact absolute self-referencing canonical URL for a given path.
+ * Strips query parameters, hashes, and ensures consistent trailing slash rules.
+ * Root is `${origin}/`, subpages are `${origin}/path` without trailing slash.
+ */
+export function getCanonicalUrl(pathname: string, originOverride?: string): string {
+  const origin = originOverride || (typeof window !== "undefined" && window.location ? window.location.origin : "");
+  const normalized = normalizePath(pathname);
+  if (normalized === "/") {
+    return origin ? `${origin}/` : "/";
+  }
+  return origin ? `${origin}${normalized}` : normalized;
+}
+
+export const MAIN_CANONICAL_PAGES = [
+  { path: ROUTES.HOME, label: "Home Page", priority: 1.0, changefreq: "daily" },
+  { path: ROUTES.STORY, label: "Read the Story (Cover Feature)", priority: 0.95, changefreq: "weekly" },
+  { path: ROUTES.FEATURES, label: "Features Page (7 Chapters Index)", priority: 0.9, changefreq: "weekly" },
+  { path: ROUTES.LEGACY, label: "Messi's Legacy Page", priority: 0.9, changefreq: "weekly" },
+  { path: ROUTES.TIMELINE, label: "Career Timeline", priority: 0.85, changefreq: "monthly" },
+  { path: ROUTES.GALLERY, label: "Photo Gallery", priority: 0.85, changefreq: "monthly" },
+  { path: ROUTES.STORIES, label: "Latest Stories", priority: 0.85, changefreq: "weekly" },
+  { path: "/stories/road-to-world-cup-glory", label: "Story: Road to World Cup Glory", priority: 0.8, changefreq: "monthly" },
+  { path: "/stories/copa-america-2021-turning-point", label: "Story: 2021 Copa América Turning Point", priority: 0.8, changefreq: "monthly" },
+  { path: "/stories/next-generation-argentine-football", label: "Story: Next Generation Argentine Football", priority: 0.8, changefreq: "monthly" },
+  { path: ROUTES.COMMUNITY, label: "Reader Community & Reflections", priority: 0.75, changefreq: "daily" },
+  { path: ROUTES.ABOUT, label: "About The Publication", priority: 0.6, changefreq: "monthly" },
+  { path: ROUTES.PRIVACY, label: "Privacy Policy", priority: 0.5, changefreq: "yearly" },
+] as const;
+

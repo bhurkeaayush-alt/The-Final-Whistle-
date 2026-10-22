@@ -6,7 +6,35 @@
     <title>Messi retirement: Is international football witnessing the end of an era?</title>
     <meta name="description" content="Explore messi retirement international football debates. From his past messi retirement from barcelona to 2026 World Cup questions, discover his epic legacy." />
     <meta name="keywords" content="Messi retirement, messi retirement international football, messi retirement from barcelona, 2026 World Cup, Argentina legacy" />
-    <link rel="canonical" href="https://thefinalwhistle.magazine/" />
+    <!-- Self-Referencing Canonical & Dynamic Indexing -->
+    <link rel="canonical" id="canonical-link" />
+    <meta property="og:url" id="og-url" content="" />
+    <meta name="twitter:url" id="twitter-url" content="" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <script>
+      (function() {
+        try {
+          if (typeof window !== 'undefined' && window.location && window.location.origin) {
+            var raw = window.location.pathname || '/';
+            var clean = raw.trim().toLowerCase();
+            if (clean.indexOf('?') !== -1) clean = clean.split('?')[0];
+            if (clean.indexOf('#') !== -1) clean = clean.split('#')[0];
+            if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+            if (clean === '/legacy') clean = '/messis-legacy';
+            if (clean === '/read-the-story' || clean === '/main-story') clean = '/story';
+            if (clean === '/latest-stories' || clean === '/related-stories') clean = '/stories';
+            if (clean === '/discussion') clean = '/community';
+            var canonicalHref = window.location.origin + (clean === '/' ? '/' : clean);
+            var link = document.getElementById('canonical-link') || document.querySelector('link[rel="canonical"]');
+            if (link) link.setAttribute('href', canonicalHref);
+            var og = document.getElementById('og-url') || document.querySelector('meta[property="og:url"]');
+            if (og) og.setAttribute('content', canonicalHref);
+            var tw = document.getElementById('twitter-url') || document.querySelector('meta[name="twitter:url"]');
+            if (tw) tw.setAttribute('content', canonicalHref);
+          }
+        } catch(e) {}
+      })();
+    </script>
     <meta name="google-site-verification" content="cvrq6Fxw9nm16l_pmrZkAqLCtILKm9SrTzM_KRiUuIQ" />
     
     <!-- OpenGraph -->

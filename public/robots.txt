@@ -1,0 +1,6 @@
+# robots.txt for The Final Whistle - Lionel Messi Editorial Publication
+User-agent: *
+Allow: /
+
+# Canonical XML Sitemap
+Sitemap: /sitemap.xml

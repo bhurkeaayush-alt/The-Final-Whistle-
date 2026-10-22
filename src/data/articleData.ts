@@ -34,7 +34,7 @@ export const MAIN_ARTICLE_META = {
   publicationDate: "October 6, 2026",
   readingTime: "8 min read",
   category: "Football Features",
-  canonicalUrl: "https://thefinalwhistle.magazine/messi-international-legacy"
+  canonicalUrl: "/story"
 };
 
 export const MAIN_ARTICLE_SECTIONS: ArticleSection[] = [
