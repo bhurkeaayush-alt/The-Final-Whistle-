@@ -1,88 +1,175 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd
+        http://www.google.com/schemas/sitemap-image/1.1
+        http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
+
+  <!-- 1. Home Page: Cover Presentation, Retirement Debates & International Legacy -->
   <url>
-    <loc>/</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <priority>1.00</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/smh-messi-retires.jpg</image:loc>
+      <image:title>Lionel Messi International Retirement Retrospective</image:title>
+      <image:caption>Argentine great Lionel Messi in his iconic Albiceleste number 10 jersey.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-hero-wc2022.jpg</image:loc>
+      <image:title>Lionel Messi 2022 World Cup Triumph in Qatar</image:title>
+      <image:caption>Lionel Messi lifting the FIFA World Cup trophy at Lusail Stadium in Doha, Qatar.</image:caption>
+    </image:image>
   </url>
 
-  <!-- Main Long-Form Story -->
+  <!-- 2. Read the Story: Complete 7-Chapter Long-Form Investigation -->
   <url>
-    <loc>/story</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/story</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-hero-wc2022.jpg</image:loc>
+      <image:title>Lionel Messi World Cup Qatar 2022 Celebration</image:title>
+      <image:caption>Lionel Messi kissing and hoisting the World Cup trophy.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-portrait-cropped.jpg</image:loc>
+      <image:title>Lionel Messi Argentina Captain Portrait</image:title>
+      <image:caption>Lionel Messi wearing the captain's armband for Argentina.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-walkout-tunnel.jpg</image:loc>
+      <image:title>Lionel Messi Walkout Tunnel Focus</image:title>
+      <image:caption>Messi walking onto the pitch before an international match.</image:caption>
+    </image:image>
   </url>
 
-  <!-- Features Editorial Hub -->
+  <!-- 3. Features Hub: Editorial Index & In-Depth Tactical Chapters -->
   <url>
-    <loc>/features</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/features</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
-  <!-- Messi's Legacy -->
+  <!-- 4. Messi's Legacy: World Cup, Copa América & All-Time Honors -->
   <url>
-    <loc>/messis-legacy</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/messis-legacy</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-hero-wc2022.jpg</image:loc>
+      <image:title>Lionel Messi Silverware &amp; International Records</image:title>
+      <image:caption>World Cup 2022, Copa América 2021 &amp; 2024, Olympic Gold, Finalissima silverware.</image:caption>
+    </image:image>
   </url>
 
-  <!-- Career Timeline -->
+  <!-- 5. Career Timeline: 2005 Albiceleste Debut to 2022 Qatar Pinnacle -->
   <url>
-    <loc>/timeline</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/timeline</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
-  <!-- Photo Gallery -->
+  <!-- 6. Photo Gallery: Documentary Sports Photography Archives -->
   <url>
-    <loc>/gallery</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/gallery</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/smh-messi-retires.jpg</image:loc>
+      <image:title>Documentary Photo Archives of Lionel Messi</image:title>
+      <image:caption>Historic photo moments from 2005 to 2026 with Argentina national football team.</image:caption>
+    </image:image>
   </url>
 
-  <!-- Latest Stories Hub -->
+  <!-- 7. Latest Stories: Editorial Retrospectives & Match Analyses -->
   <url>
-    <loc>/stories</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/stories</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
-  <!-- In-depth Story Chapters -->
+  <!-- 8. Story 1: Messi vs Ronaldo International Clashes & Tactical Evolution -->
   <url>
-    <loc>/stories/road-to-world-cup-glory</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/stories/messi-vs-ronaldo</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>/stories/copa-america-2021-turning-point</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>/stories/next-generation-argentine-football</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-vs-ronaldo-2011.jpg</image:loc>
+      <image:title>Messi vs Ronaldo Geneva 2011 Clash</image:title>
+      <image:caption>Lionel Messi and Cristiano Ronaldo facing each other in international football.</image:caption>
+    </image:image>
   </url>
 
-  <!-- Reader Reflections & Community -->
+  <!-- 9. Story 2: Argentina’s Road to World Cup Glory -->
   <url>
-    <loc>/community</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/stories/road-to-world-cup-glory</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-hero-wc2022.jpg</image:loc>
+      <image:title>Argentina World Cup 2022 Victory Celebration</image:title>
+      <image:caption>From the Saudi Arabia shock to the Lusail final against France.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 10. Story 3: How the 2021 Copa América Changed Messi’s Story -->
+  <url>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/stories/copa-america-2021-turning-point</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-portrait-cropped.jpg</image:loc>
+      <image:title>2021 Copa América Maracanã Redemption</image:title>
+      <image:caption>Ending Argentina's 28-year silverware drought against Brazil in Rio de Janeiro.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 11. Story 4: The Next Generation of Argentine Football -->
+  <url>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/stories/next-generation-argentine-football</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/images/messi-walkout-tunnel.jpg</image:loc>
+      <image:title>Future of Argentine Football Post-Messi</image:title>
+      <image:caption>Tactical evolution, youth integration, and the future Albiceleste generation.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 12. Reader Reflections & Global Community -->
+  <url>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/community</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
 
-  <!-- About Editorial Standards -->
+  <!-- 13. About The Publication & Editorial Standards -->
   <url>
-    <loc>/about</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/about</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
 
-  <!-- Privacy Policy -->
+  <!-- 14. Privacy Policy & Legal Disclosures -->
   <url>
-    <loc>/privacy</loc>
+    <loc>https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/privacy</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>

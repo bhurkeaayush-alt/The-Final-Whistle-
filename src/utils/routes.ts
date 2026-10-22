@@ -142,6 +142,7 @@ export const MAIN_CANONICAL_PAGES = [
   { path: ROUTES.TIMELINE, label: "Career Timeline", priority: 0.85, changefreq: "monthly" },
   { path: ROUTES.GALLERY, label: "Photo Gallery", priority: 0.85, changefreq: "monthly" },
   { path: ROUTES.STORIES, label: "Latest Stories", priority: 0.85, changefreq: "weekly" },
+  { path: "/stories/messi-vs-ronaldo", label: "Story: Messi vs Ronaldo", priority: 0.8, changefreq: "monthly" },
   { path: "/stories/road-to-world-cup-glory", label: "Story: Road to World Cup Glory", priority: 0.8, changefreq: "monthly" },
   { path: "/stories/copa-america-2021-turning-point", label: "Story: 2021 Copa América Turning Point", priority: 0.8, changefreq: "monthly" },
   { path: "/stories/next-generation-argentine-football", label: "Story: Next Generation Argentine Football", priority: 0.8, changefreq: "monthly" },
@@ -149,4 +150,5 @@ export const MAIN_CANONICAL_PAGES = [
   { path: ROUTES.ABOUT, label: "About The Publication", priority: 0.6, changefreq: "monthly" },
   { path: ROUTES.PRIVACY, label: "Privacy Policy", priority: 0.5, changefreq: "yearly" },
 ] as const;
+
 
