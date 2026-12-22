@@ -1,12 +1,17 @@
 import React from "react";
 import { PHOTO_COLLECTION, PhotoAttribution } from "../data/photoAttributions";
 import { Maximize2, ShieldCheck } from "lucide-react";
+import { useRouter } from "../context/RouterContext";
+import { ROUTES } from "../utils/routes";
 
 interface PhotoGalleryProps {
   onSelectPhoto: (photo: PhotoAttribution) => void;
 }
 
 export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onSelectPhoto }) => {
+  const { currentPath } = useRouter();
+  const isGalleryPage = currentPath === ROUTES.GALLERY;
+
   return (
     <section id="gallery" className="py-24 bg-[#0B0B0D] border-t border-[#171719] scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,9 +22,15 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onSelectPhoto }) => 
             <span className="text-[#A5A5AA]">·</span>
             <span>Documentary Photography</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#F5F5F5] mb-4">
-            Moments That Defined a Legacy
-          </h2>
+          {isGalleryPage ? (
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#F5F5F5] mb-4">
+              Moments That Defined a Legacy
+            </h1>
+          ) : (
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#F5F5F5] mb-4">
+              Moments That Defined a Legacy
+            </h2>
+          )}
           <p className="text-sm sm:text-base text-[#A5A5AA] leading-relaxed">
             Authentic, verified documentary photographs capturing Lionel Messi’s international career—from Beijing Olympic gold to Qatar World Cup glory.
           </p>

@@ -38,9 +38,15 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const slug = normalized.replace("/stories/", "");
       const foundStory = RELATED_STORIES.find((s) => s.id === slug);
       if (foundStory) {
+        const suffix = " | The Final Whistle";
+        const maxTitleLen = 60 - suffix.length;
+        const shortTitle =
+          foundStory.title.length > maxTitleLen
+            ? `${foundStory.title.slice(0, maxTitleLen - 1).trimEnd()}…`
+            : foundStory.title;
         meta = {
           path: normalized,
-          title: `${foundStory.title} | The Final Whistle`,
+          title: `${shortTitle}${suffix}`,
           description: foundStory.summary,
           keywords: `messi, ${foundStory.category.toLowerCase()}, international football, argentina, world cup`,
           label: foundStory.title
@@ -48,8 +54,8 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       } else {
         meta = {
           path: normalized,
-          title: `${slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")} | The Final Whistle`,
-          description: "In-depth editorial story analysis from The Final Whistle.",
+          title: "Story Archive | The Final Whistle",
+          description: "In-depth editorial story analysis exploring Lionel Messi's international career with Argentina.",
           keywords: "messi stories, football editorial, the final whistle",
           label: "Story"
         };

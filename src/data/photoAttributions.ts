@@ -21,8 +21,8 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "An 18-year-old Lionel Messi entering the international spotlight with Argentina against Hungary, beginning a legendary 20-year career with the Albiceleste.",
     credit: "International Sports Archive",
     license: "Editorial Feature",
-    licenseUrl: "https://afavirtual.com.ar",
-    sourceUrl: "https://afavirtual.com.ar",
+    licenseUrl: "https://www.afa.com.ar/es/",
+    sourceUrl: "https://www.afa.com.ar/es/",
     year: "2005"
   },
   {
@@ -57,7 +57,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "Lionel Messi in full focus during Argentina's historic campaign at the Lusail Iconic Stadium in Qatar, December 2022.",
     credit: "Wikimedia Commons Contributor",
     license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Lionel-Messi-Argentina-2022-FIFA-World-Cup.jpg",
     year: "2022"
   },
@@ -69,7 +69,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "Messi lifts his arms in jubilation as Argentina captures their third World Cup crown in a breathtaking final against France.",
     credit: "Wikimedia Commons Contributor",
     license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Lionel_Messi_WC2022.jpg",
     year: "2022"
   },
@@ -81,7 +81,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "The unmistakable silhouette and resolute expression of Messi wearing the iconic Number 10 armband.",
     credit: "Wikimedia Commons",
     license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Lionel-Messi-Argentina-2022-FIFA-World-Cup_(cropped).jpg",
     year: "2022"
   },
@@ -93,7 +93,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "Messi executes a sublime first touch on his thigh before scoring the opening goal against Nigeria in St. Petersburg.",
     credit: "Kirill Venediktov / soccer.ru",
     license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Lionel_Messi_20180626.jpg",
     year: "2018"
   },
@@ -105,8 +105,8 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "A heartbroken Lionel Messi in the immediate aftermath of the 2016 Copa América Centenario final, announcing his sudden exit from international football before his historic return.",
     credit: "International Sports Archive / Editorial",
     license: "Editorial Feature",
-    licenseUrl: "https://afavirtual.com.ar",
-    sourceUrl: "https://afavirtual.com.ar",
+    licenseUrl: "https://www.afa.com.ar/es/",
+    sourceUrl: "https://www.afa.com.ar/es/",
     year: "2016"
   },
   {
@@ -117,7 +117,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "A 21-year-old Messi weaving through Brazil's defense in the 2008 Olympic semi-final in Beijing before securing gold with Angel Di María.",
     credit: "Andre Kiwitz / Flickr",
     license: "CC BY-SA 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:ARG-BRA_2008_Olympic_semi-final.jpg",
     year: "2008"
   },
@@ -129,7 +129,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "Every move scrutinized: Messi during Argentina's high-stakes 2018 World Cup group match.",
     credit: "Wikimedia Commons Contributor",
     license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:FWC_2018_-_Group_D_-_ARG_v_ISL_-_Messi_penalty_kick.jpg",
     year: "2018"
   },
@@ -141,7 +141,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "Messi navigating the midfield in the dramatic round-of-16 clash against Switzerland during Argentina's journey to the Maracanã final.",
     credit: "Wikimedia Commons",
     license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Suisse_vs_Argentine_-_Granit_Xhaka_%26_Lionel_Messi.jpg",
     year: "2014"
   },
@@ -153,7 +153,7 @@ export const PHOTO_COLLECTION: PhotoAttribution[] = [
     caption: "Lionel Messi leading Argentina against Portugal in a thrilling 2-1 victory where he scored the decisive 90th-minute penalty.",
     credit: "Fanny Schertzer / Wikimedia Commons",
     license: "CC BY 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_and_Lionel_Messi_-_Portugal_vs_Argentina,_9th_February_2011.jpg",
     year: "2011"
   }

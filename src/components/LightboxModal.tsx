@@ -109,7 +109,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[#A5A5AA] hover:text-[#74ACDF] underline transition-colors"
               >
-                <span>Wikimedia Source</span>
+                <span>{photo.sourceUrl.includes("wikimedia.org") ? "Wikimedia Source" : "Image Source"}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>

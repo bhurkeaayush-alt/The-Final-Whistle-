@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://commons.wikimedia.org"
+                  href="https://commons.wikimedia.org/wiki/Main_Page"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#74ACDF] transition-colors inline-flex items-center gap-1"

@@ -5,7 +5,7 @@ import { MAIN_ARTICLE_META } from "../data/articleData";
 export const ArticleHeader: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
-  const articleUrl = typeof window !== "undefined" ? window.location.href : "https://thefinalwhistle.magazine";
+  const articleUrl = typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : "/story";
   const shareText = encodeURIComponent(
     `${MAIN_ARTICLE_META.title} — via The Final Whistle`
   );

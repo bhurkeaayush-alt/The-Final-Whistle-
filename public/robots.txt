@@ -2,6 +2,5 @@
 User-agent: *
 Allow: /
 
-# Canonical XML Sitemaps with full HTTPS URLs
-Sitemap: https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/sitemap.xml
-Sitemap: https://ais-pre-672zrghmktovvs5duam7fc-219048575055.asia-southeast1.run.app/stiemap.xml
+# Canonical XML Sitemap
+Sitemap: /sitemap.xml

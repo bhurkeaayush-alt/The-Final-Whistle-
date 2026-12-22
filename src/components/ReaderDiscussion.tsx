@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { MessageSquare, Send, Heart, AlertCircle, CheckCircle, Share2, Info } from "lucide-react";
+import { useRouter } from "../context/RouterContext";
+import { ROUTES } from "../utils/routes";
 
 interface CommentItem {
   id: string;
@@ -38,6 +40,8 @@ const INITIAL_COMMENTS: CommentItem[] = [
 ];
 
 export const ReaderDiscussion: React.FC = () => {
+  const { currentPath } = useRouter();
+  const isCommunityPage = currentPath === ROUTES.COMMUNITY;
   const [comments, setComments] = useState<CommentItem[]>(() => {
     try {
       const stored = localStorage.getItem("final_whistle_comments");
@@ -127,9 +131,15 @@ export const ReaderDiscussion: React.FC = () => {
             <span className="text-[#A5A5AA]">·</span>
             <span>Voices & Memories</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F5] mb-4">
-            What Will Messi’s Legacy Mean to You?
-          </h2>
+          {isCommunityPage ? (
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F5] mb-4">
+              What Will Messi’s Legacy Mean to You?
+            </h1>
+          ) : (
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F5] mb-4">
+              What Will Messi’s Legacy Mean to You?
+            </h2>
+          )}
           <p className="text-sm sm:text-base text-[#A5A5AA] leading-relaxed max-w-2xl mx-auto">
             From the heartbreak of 2014 to the glory of Qatar, which Messi moment will you remember forever? Join football readers worldwide in sharing your story.
           </p>
